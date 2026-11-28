@@ -1,27 +1,18 @@
 #include <iostream>
 #include <string>
 #include "GrandHelper.h"
-
-
-
-
-
-
-
-
+#include "Game.h"
+#include <ctime>
 
 
 int main()
 {
+    SetConsoleOutputCP(CP_UTF8); // Take this off in case Teach uses this file this is so it looks good to me
+    srand(static_cast<unsigned int>(time(nullptr)));
 
+    Game newGame;
 
-    std::string name;
-
-    name = GrandHelper::UserInputString("What's your name? ");
-
-    GrandHelper::WriteLine(name);
-
-
+    newGame.Run();
 
     std::cin.get();
 }

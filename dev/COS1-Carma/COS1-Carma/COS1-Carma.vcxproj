@@ -139,11 +139,13 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Game.cpp" />
     <ClCompile Include="Gyun.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Tribe.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Game.h" />
     <ClInclude Include="Gyun.h" />
     <ClInclude Include="GrandHelper.h" />
     <ClInclude Include="Tribe.h" />

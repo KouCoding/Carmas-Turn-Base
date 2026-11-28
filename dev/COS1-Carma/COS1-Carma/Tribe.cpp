@@ -1,10 +1,10 @@
 #include "Tribe.h"
 
-Tribe::Tribe(std::string, int startingCrystals) : crystals(startingCrystals) {}
+Tribe::Tribe(std::string name, int startingCrystals) : tribeName(name), crystals(startingCrystals) {}
 
 void Tribe::AddMember(const Gyun& newMember) 
 {
-	return members.push_back(newMember);
+	members.push_back(newMember);
 }
 
 Gyun& Tribe::GetMember(int index) 
@@ -14,14 +14,7 @@ Gyun& Tribe::GetMember(int index)
 
 int Tribe::GetMemberCount() const 
 {			 
-	
-	auto it = members.begin();
-
-	for (it; it != members.end(); ) {
-		
-
-	}
-
+	return static_cast<int>(members.size());
 }
 
 std::string Tribe::GetTribeName() const 
@@ -59,6 +52,6 @@ void Tribe::DisplayParty() const
 
 	for ( const Gyun& member : members) 
 	{
-		GrandHelper::WriteLine(member);
+		member.DisplayStats();
 	}
 }

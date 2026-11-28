@@ -13,7 +13,7 @@ private:
 
 public:
 
-	Tribe(std::string = "Soleema B", int startingCystals = 0);
+	Tribe(std::string name= "Soleema B", int startingCystals = 0);
 
 	// Party Management / Actions
 
@@ -35,7 +35,5 @@ public:
 	bool isDefeated() const;
 
 	void DisplayParty() const;
-
-
 
 };

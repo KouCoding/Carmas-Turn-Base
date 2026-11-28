@@ -28,7 +28,7 @@ int Gyun::GetSoul() const { return soul; }
 
 bool Gyun::IsAlive() const { return currentHealth > 0; }
 
-void Gyun::TakeDamage(int damage) 
+int Gyun::TakeDamage(int damage) 
 {
 	// new variable to store damage - defense
 	int actualDamage = damage - defense;
@@ -46,6 +46,7 @@ void Gyun::TakeDamage(int damage)
 		currentHealth = 0;
 	}
 
+	return actualDamage;
 }
 
 void Gyun::Heal(int amount) 

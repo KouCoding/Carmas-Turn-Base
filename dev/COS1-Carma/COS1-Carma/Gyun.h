@@ -40,7 +40,7 @@ public:
 
 	// Action Member Variables
 
-	void TakeDamage(int damage);
+	int TakeDamage(int damage);
 
 	void Heal(int amount);
 

@@ -2,7 +2,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <string>
-
+#include <windows.h>
 
 namespace GrandHelper {
 
@@ -120,7 +120,8 @@ namespace GrandHelper {
 	// Console Class Helpers 
 
 	// Reads a full line of text and keeps repeating until a non-empty text is entered.
-	static std::string UserInputString(std::string prompt = "") {
+	static std::string UserInputString(std::string prompt = "", bool allowEmpty = false) {
+		
 		
 		std::string input;
 		while (true)
@@ -132,7 +133,7 @@ namespace GrandHelper {
 				std::getline(std::cin, input);
 				
 			}
-			if (!input.empty())
+			if (!input.empty() || allowEmpty)
 			{
 				return input;
 				std::cout << "Input cannot be empty. Please try again.\n";
