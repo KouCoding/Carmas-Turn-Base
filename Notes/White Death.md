@@ -1,16 +1,3 @@
-Emizadi : • **Buff:** High Magic/Tech Attack (boosted by rare gems).  
-• **Debuff:** Lower base Physical Defense or higher resource cost per skill.
-
-Anssepu: • **Buff:** Stronger Healing / Support actions and team-wide stat boosts ("Favors").  
-• **Debuff:** Lower solo burst damage.
-
-DoKalakee: • **Buff:** High Environmental / Gravity Resistance and faster **Rapid Evolution** triggers.  
-• **Debuff:** Lower starting Attack before adapting in battle.
-
-Xiolem: • **Buff:** High Attack and currency/item-stealing mechanics.  
-• **Debuff:** High **Soul vulnerability** (susceptible to _Weißer Geist_ hollowing effects).
-
-
 -Note on The White Death
 Weißer Geist (The White Death)
 

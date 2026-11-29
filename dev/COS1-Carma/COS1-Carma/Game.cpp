@@ -4,21 +4,24 @@
 #include "Game.h"
 
 
-Game::Game() : isRunning(true), playerParty("Soleema", 0) 
-{ // Main Character
-	Gyun cacile("Anssepu", "Cäcile", 120, 120, 18, 8, 35);
 
-	playerParty.AddMember(cacile);
+
+Game::Game() : isRunning(true), playerParty("Soleema", 0) {} // Changed to only initialize isRunning and playerParty.
+
+
+void Game::CreatePlayerCreation() 
+{
+	std::string playerName = GrandHelper::UserInputString("Please enter your name.", false);
+
+	GrandHelper::Write("Anssepu\n______________");
 }
-
 
 void Game::StartEncounter() 
 {
 
-
 	Tribe enemyTribe("Wild Beast");
 
-	Gyun enemy1("Xiolem", "Xiolem Scout", 60, 60, 10, 5, 15);
+	Gyun enemy1("Xiolem", "", "Xiolem Scout", 60, 60, 10, 5, 15);
 
 	enemyTribe.AddMember(enemy1);
 

@@ -12,6 +12,7 @@ private:
 	bool isRunning;
 	void DisplayMainMenu() const;
 	void StartEncounter();
+	void CreatePlayerCreation();
 
 public:
 

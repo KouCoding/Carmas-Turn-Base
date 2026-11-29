@@ -9,6 +9,7 @@
 class Gyun {
 private:
 
+	std::string nationTrait;
 	std::string tribe;
 	std::string name;
 	int currentHealth;
@@ -20,9 +21,11 @@ private:
 public:
 
 	// Constructor
-	Gyun(std::string playerTribe = "no tribe", std::string playerName = "Sam", int playerHealth = 100, int playerMaxHealth = 100, int attackP = 15, int defenseP = 5, int playerSoul = 20);
+	Gyun(std::string playerNationT = "no trait", std::string playerTribe = "no tribe", std::string playerName = "Sam", int playerHealth = 100, int playerMaxHealth = 100, int attackP = 15, int defenseP = 5, int playerSoul = 20);
 	
 	// Getters
+
+	std::string GetTrait() const;
 
 	std::string GetTribe() const;
 	

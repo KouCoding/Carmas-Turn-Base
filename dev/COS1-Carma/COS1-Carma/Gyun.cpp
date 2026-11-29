@@ -3,8 +3,8 @@
 #include "GrandHelper.h"
 
 
-Gyun::Gyun(std::string playerTribe, std::string playerName, int playerHealth, int playerMaxHealth, int attackP, int defenseP, int playerSoul)
-: tribe(playerTribe), name(playerName), currentHealth(playerHealth), maxHealth(playerMaxHealth), attack(attackP), defense(defenseP), soul(playerSoul) 
+Gyun::Gyun(std::string playerNationT, std::string playerTribe, std::string playerName, int playerHealth, int playerMaxHealth, int attackP, int defenseP, int playerSoul)
+	: nationTrait(playerNationT), tribe(playerTribe), name(playerName), currentHealth(playerHealth), maxHealth(playerMaxHealth), attack(attackP), defense(defenseP), soul(playerSoul)
 {
 	// Safety check for overhealth.
 	if (currentHealth > maxHealth)
@@ -13,6 +13,8 @@ Gyun::Gyun(std::string playerTribe, std::string playerName, int playerHealth, in
 	}
 }
 
+
+std::string Gyun::GetTrait() const { return nationTrait; }
 
 std::string Gyun::GetTribe() const { return tribe; }
 
@@ -63,6 +65,7 @@ void Gyun::Heal(int amount)
 void Gyun::DisplayStats() const
 {
 	GrandHelper::WriteLine("Name: " + name);
+	GrandHelper::WriteLine("Trait: " + nationTrait);
 	// Converted to string using std::to_string
 	GrandHelper::WriteLine("Health: " + std::to_string(currentHealth));
 	GrandHelper::WriteLine("Attack: " + std::to_string(attack));

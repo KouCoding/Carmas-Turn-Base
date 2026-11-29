@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <string>
 #include <windows.h>
+#include <iomanip>
 
 namespace GrandHelper {
 
@@ -191,11 +192,24 @@ namespace GrandHelper {
 		std::cout << item;
 	}
 
+	template <typename T>
+	static void Write(T item, int width) {
+
+		std::cout << std::left << std::setw(width) << item;
+	}
+
+
 	// Prints any data type and moves it to a new line.
 	template <typename T>
 	static void WriteLine(T item) {
 		
 		std::cout << item << std::endl;
+	}
+
+	template <typename T>
+	static void WriteLine(T item, int width) {
+
+		std::cout << std::left << std::setw(width) << item;
 	}
 
 	// Personal : Prints a blank new line takes no arguments
