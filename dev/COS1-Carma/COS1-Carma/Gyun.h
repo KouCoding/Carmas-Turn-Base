@@ -4,32 +4,40 @@
 #include <string>
 
 
-
-
 class Gyun {
 private:
 
-	std::string nationTrait;
+	std::string nation; // new added | notes
+	std::string trait; // new added | notes
 	std::string tribe;
 	std::string name;
-	int currentHealth;
+	int health;
 	int maxHealth;
 	int attack;
 	int defense;
 	int soul;
+	int maxSoul;
+	int crystals;
+	int enemyTier;
 
 public:
 
-	// Constructor
-	Gyun(std::string playerNationT = "no trait", std::string playerTribe = "no tribe", std::string playerName = "Sam", int playerHealth = 100, int playerMaxHealth = 100, int attackP = 15, int defenseP = 5, int playerSoul = 20);
+	// Constructor W/ Default values
+	Gyun(std::string playerNation = "no nation", std::string playerTrait = "no trait", std::string playerTribe = "no tribe", std::string playerName = "Sam",
+		int playerHealth = 100, int playerMaxHealth = 100, int attackP = 15, int defenseP = 5, int playerSoul = 20, int playerMaxSoul = 20, int playerCrystals = 0, int enemyTier = 1);
+	// added player trait to constructor | notes
 	
 	// Getters
 
-	std::string GetTrait() const;
+	std::string GetNation() const; // Getter for nation | notes
+
+	std::string GetTrait() const; // Getter for trait | notes
 
 	std::string GetTribe() const;
 	
 	std::string GetName() const;
+
+	int GetCrystals() const;
 
 	int GetHealth() const;
 
@@ -39,13 +47,33 @@ public:
 
 	int GetSoul() const;
 
+	int GetMaxSoul() const; // added | notes
+
 	bool IsAlive() const;
+
 
 	// Action Member Variables
 
 	int TakeDamage(int damage);
 
+	int TakeTrueDamage(int damage); // added | notes
+
 	void Heal(int amount);
 
 	void DisplayStats() const;
+
+	void AddCrystals(int amount);
+
+	int GenerateCrystalDrops() const;
+
+	bool SpendSoul(int cost); // added | notes
+
+	void RestoreSoul(int amount); // added | notes
+
+	// Setters
+
+	void SetName(std::string newName);
+
+	void SetDefense(int newDefense); // added | notes
+
 };

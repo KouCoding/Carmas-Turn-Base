@@ -1,6 +1,7 @@
 #include "Tribe.h"
 
-Tribe::Tribe(std::string name, int startingCrystals) : tribeName(name), crystals(startingCrystals) {}
+
+Tribe::Tribe(std::string name) : tribeName(name) {}
 
 void Tribe::AddMember(const Gyun& newMember) 
 {
@@ -20,16 +21,6 @@ int Tribe::GetMemberCount() const
 std::string Tribe::GetTribeName() const 
 {
 	return tribeName;
-}
-
-int Tribe::GetCrystals() const 
-{
-	return crystals;
-}
-
-void Tribe::AddCrystals(int amount) 
-{
-	crystals +=amount;
 }
 
 bool Tribe::isDefeated() const 

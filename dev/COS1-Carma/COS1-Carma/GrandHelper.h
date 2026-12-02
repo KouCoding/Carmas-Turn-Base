@@ -212,6 +212,7 @@ namespace GrandHelper {
 		std::cout << std::left << std::setw(width) << item;
 	}
 
+	
 	// Personal : Prints a blank new line takes no arguments
 	static void WriteLine() {
 		

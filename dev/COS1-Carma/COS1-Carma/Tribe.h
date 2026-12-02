@@ -9,11 +9,11 @@ private:
 
 	std::string tribeName;
 	std::vector<Gyun> members;
-	int crystals;
+	
 
 public:
 
-	Tribe(std::string name= "Soleema B", int startingCystals = 0);
+	Tribe(std::string name= "Soleema B");
 
 	// Party Management / Actions
 
@@ -28,12 +28,9 @@ public:
 
 	std::string GetTribeName() const;
 
-	int GetCrystals() const;
-
-	void AddCrystals(int amount);
-
 	bool isDefeated() const;
 
 	void DisplayParty() const;
 
+	
 };
