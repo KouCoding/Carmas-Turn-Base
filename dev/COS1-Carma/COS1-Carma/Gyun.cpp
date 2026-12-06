@@ -14,6 +14,11 @@ Gyun::Gyun(std::string playerNation, std::string playerTrait, std::string player
 	{
 		health = maxHealth;
 	}
+
+	if (soul > maxSoul)
+	{
+		soul = maxSoul;
+	}
 }
 
 
@@ -34,6 +39,8 @@ int Gyun::GetAttack() const { return attack; }
 int Gyun::GetDefense() const { return defense; }
 
 int Gyun::GetSoul() const { return soul; }
+
+int Gyun::GetMaxSoul() const { return maxSoul; }
 
 bool Gyun::IsAlive() const { return health > 0; }
 
@@ -106,9 +113,15 @@ void Gyun::DisplayStats() const
 void Gyun::SetName(std::string newName)  // added | notes
 { name = newName; }
 
-
 void Gyun::SetDefense(int newDefense)
-{ defense = newDefense; }
+{
+	defense = newDefense; 
+	
+	if (newDefense < 0)
+	{
+		newDefense = 0;
+	}
+}
 
 void Gyun::AddCrystals(int amount) 
 { crystals += amount; }
@@ -155,6 +168,8 @@ int Gyun::GenerateCrystalDrops() const // added | notes
 
 bool Gyun::SpendSoul(int cost) 
 { 
+	soul -= cost;
+
 	if (soul >= cost)
 	{
 		return true;

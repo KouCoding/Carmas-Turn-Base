@@ -23,7 +23,7 @@ void Game::CreatePlayerCreation()
 
 		GrandHelper::WriteLine("       ___________________________________________________________________________________");
 		GrandHelper::WriteLine("       |		                      Nations                                    | ");
-		GrandHelper::WriteLine("       |   1. Anssepu (Forest) 2. Emzadi (Desert) 3. JhalemasQu (Sky) 4. Bothima (Fire)  |\n", 22);
+		GrandHelper::WriteLine("       |   1. Anssepu (Forest) 2. Emzadi (Desert) 3. JhalemasQu (Sky) 4. Bothimia (Fire)  |\n", 22);
 		GrandHelper::WriteLine("       |   Buff: +HP/Soul Res | Buff: +Def/Crystal Gain | Buff: +Atk | Buff: Evd         |\n", 22);
 		GrandHelper::WriteLine("       |   Trait: Verdant | Trait: Sandstone | Trait: Resonant | Trait: Cinder           |");
 		GrandHelper::WriteLine("       |                                                                                 | ");
@@ -32,7 +32,7 @@ void Game::CreatePlayerCreation()
 		Gyun nationA("Anssepu", "Verdant", "", "", 110, 110, 14, 10, 45, 45);
 		Gyun nationE("Emzadi", "Sandstone", "", "", 85, 85, 16, 12, 25, 25);
 		Gyun nationJ("JhalemasQu", "Resonant", "", "", 95, 95, 20, 6, 30, 30);
-		Gyun nationB("Bothima", "Cinder", "", "", 100, 100, 19, 8, 35, 35);
+		Gyun nationB("Bothimia", "Cinder", "", "", 100, 100, 19, 8, 35, 35);
 		
 
 
@@ -81,7 +81,7 @@ void Game::CreatePlayerCreation()
 
 			GrandHelper::WriteLine("Description:");
 			GrandHelper::WriteLine("Starter Trait: Resonant Echo | 45% chance to disorient/skip an enemy turn.\n"
-					"Buff: | Higher Attack rolls ( rolling 90%-130% damage instead of 80%-120%.\nDebuff: |"
+					"Buff: | Higher Attack rolls (rolling 90%-130% damage instead of 80%-120%.)\nDebuff: |"
 					" Lower base Defense (fragile psychic strikers).");
 
 			newPlayer = nationJ;
@@ -147,6 +147,14 @@ void Game::StartEncounter()
 	int rDamage = 0;
 	int turnCount = 0;
 	
+	bool enemyStunned = false; // Sky Tribe Stun
+	
+	bool smokeActivated = false; // Evasion Passive for Bothimia
+
+	int debuffTimer = 0;
+
+	int baseEnemyDefense = enemyRef.GetDefense();
+
 	while (!playerParty.isDefeated() && !enemyTribe.isDefeated())
 	{
 		
@@ -160,34 +168,136 @@ void Game::StartEncounter()
 
 		GrandHelper::WriteLine("\n\n");
 		GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
-		int choice = GrandHelper::UserInputInteger("1. Attack 2. Anseepu Heal Favor. ", 1, 2);
+		
+		int choice = GrandHelper::UserInputInteger("1. Attack 2. Anseepu Heal Favor. 3. Nation Skill ", 1, 3);
+
+		int healAmount = GrandHelper::RandomNumberGenerator(1, 10);
+		
+		int roll = 0;
 
 		switch (choice)
 		{
 		case 1:
 
+			if (playerRef.GetNation() == "JhalemasQu")
+			{
+			
+				GrandHelper::WriteLine("Nation Passive Activate.");
 
-			turnCount++;
-			GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
+				roll = GrandHelper::RandomNumberGenerator(1, 100);
+
+				if (roll <= 30)
+				{
+				
+					turnCount++;
+					GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
+
+					GrandHelper::WriteLine(playerRef.GetName() + " attacked.");
+					rDamagePercent = GrandHelper::RandomNumberGenerator(90, 130);
+
+					rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
+					finalDamage = enemyRef.TakeDamage(rDamage);
+
+					GrandHelper::Write("Enemy took ");
+					GrandHelper::Write(finalDamage);
+					GrandHelper::WriteLine(" damage.");
+
+					enemyStunned = true;
+				}
+				else
+				{
+					turnCount++;
+					GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
+
+					GrandHelper::WriteLine(playerRef.GetName() + " attacked.");
+					rDamagePercent = GrandHelper::RandomNumberGenerator(90, 130);
+
+					rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
+					finalDamage = enemyRef.TakeDamage(rDamage);
+
+					GrandHelper::Write("Enemy took ");
+					GrandHelper::Write(finalDamage);
+					GrandHelper::WriteLine(" damage.");
+				}
+
+			}
+			else if (playerRef.GetNation() == "Bothimia")
+			{
+				GrandHelper::WriteLine("Nation Passive Activate.");
+
+				turnCount++;
+				GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
+
+				roll = GrandHelper::RandomNumberGenerator(1, 100);
+
+				if (roll <= 20)
+				{
 
 		
-			GrandHelper::WriteLine(playerRef.GetName() + " attacked.");
-			rDamagePercent = GrandHelper::RandomNumberGenerator(80, 120);
-			rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
-			finalDamage = enemyRef.TakeDamage(rDamage);
+						GrandHelper::WriteLine(playerRef.GetName() + " attacked.");
+						rDamagePercent = GrandHelper::RandomNumberGenerator(80, 120);
+						rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
+						finalDamage = enemyRef.TakeDamage(rDamage);
 
-			GrandHelper::Write("Enemy took ");
-			GrandHelper::Write(finalDamage);
-			GrandHelper::WriteLine(" damage.");
-			
+						GrandHelper::Write("Enemy took ");
+						GrandHelper::Write(finalDamage);
+						GrandHelper::WriteLine(" damage.");
+
+					
+						smokeActivated = true;
+					
+				}
+				else
+				{
+				
+					GrandHelper::WriteLine(playerRef.GetName() + " attacked.");
+					rDamagePercent = GrandHelper::RandomNumberGenerator(80, 120);
+					rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
+					finalDamage = enemyRef.TakeDamage(rDamage);
+
+					GrandHelper::Write("Enemy took ");
+					GrandHelper::Write(finalDamage);
+					GrandHelper::WriteLine(" damage.");
+				}
+
+			}
+			else
+			{
+
+				turnCount++;
+				GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
+
+
+				GrandHelper::WriteLine(playerRef.GetName() + " attacked.");
+				rDamagePercent = GrandHelper::RandomNumberGenerator(80, 120);
+				rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
+				finalDamage = enemyRef.TakeDamage(rDamage);
+
+				GrandHelper::Write("Enemy took ");
+				GrandHelper::Write(finalDamage);
+				GrandHelper::WriteLine(" damage.");
+
+			}
 			break;
 		case 2:
 			turnCount++;
 			GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
 
-			GrandHelper::WriteLine(playerRef.GetName() + "healed for 15HP");
-			playerRef.Heal(15);
-			
+			if (playerRef.GetNation() == "Anssepu")
+			{
+
+				GrandHelper::WriteLine("Healed for " + std::to_string(healAmount));
+				healAmount = (healAmount * 180) / 100;
+				GrandHelper::WriteLine("Anssepu Heal Bonus: 20%");
+				GrandHelper::WriteLine("Healed For " + std::to_string(healAmount));
+
+				playerRef.Heal(healAmount);
+			}
+			else
+			{
+				playerRef.Heal(healAmount);
+			}
+
 			break;
 		default:
 
@@ -196,12 +306,33 @@ void Game::StartEncounter()
 		}
 
 
-		if (enemyRef.IsAlive())
+		if (enemyStunned)
 		{
 
 			turnCount++;
 			GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
 
+			GrandHelper::WriteLine("Passive Activated: 30 % Chance to stun.");
+			GrandHelper::WriteLine("Enemy is disoriented by soundwaves.");
+
+			enemyStunned = false;
+
+		}
+		else if (smokeActivated)
+		{
+			turnCount++;
+			GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
+
+			GrandHelper::WriteLine("Passive Activated: 20% Chance to shroud yourselve in smoke.");
+			GrandHelper::WriteLine("You were shrouded in smoke. Enemy attack missed.");
+
+			smokeActivated = false;
+		}
+		else if (enemyRef.IsAlive())
+		{
+
+			turnCount++;
+			GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
 
 			GrandHelper::WriteLine(enemyRef.GetName() + " has attacked. ");
 			rDamagePercent = GrandHelper::RandomNumberGenerator(80, 120);

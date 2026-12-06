@@ -1,0 +1,41 @@
+#include "GrandHelper.h"
+#include <string.h>
+#include <vector>
+#include "Gyun.h"
+#include "Inventory.h"
+
+
+// Inventoru for classes
+
+Inventory::Inventory(std::string nameI, std::string descriptionI, int effectValueI, int quantityI) : name(nameI), description(descriptionI), effectValue(effectValueI), quantity(quantityI)
+{
+	if (quantity < 0)
+	{
+		quantity = 0;
+	}
+}
+
+std::string Inventory::GetDescription() const { return description; }
+
+int Inventory::GetEffect() const { return effectValue; }
+
+int Inventory::GetQuantity() const { return quantity; }
+
+void Inventory::AddQuantity(int amount) {
+
+	quantity += amount;
+}
+
+bool Inventory::UseOne() {
+
+	if (quantity > 0)
+	{
+		quantity = (quantity - 1);
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+

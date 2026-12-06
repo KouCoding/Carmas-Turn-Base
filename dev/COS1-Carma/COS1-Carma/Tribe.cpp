@@ -37,7 +37,6 @@ bool Tribe::isDefeated() const
 	return true;
 }
 
-
 void Tribe::DisplayParty() const 
 {	
 
