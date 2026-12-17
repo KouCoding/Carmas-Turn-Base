@@ -13,6 +13,8 @@ private:
 	void DisplayMainMenu() const;
 	void StartEncounter();
 	void CreatePlayerCreation();
+	Tribe CreateEnemyWave(); // added notes Randomized waves
+	int SelectEnemyTarget(Tribe& enemyTribe); // added notes Selection of targets
 
 public:
 

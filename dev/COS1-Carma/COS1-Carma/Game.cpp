@@ -8,11 +8,97 @@
 
 Game::Game() : isRunning(true), playerParty("") {} // Changed to only initialize isRunning and playerParty.
 
+Tribe Game::CreateEnemyWave() 
+{
+	Tribe wave("Enemy Wave");
+	int roll = GrandHelper::RandomNumberGenerator(1, 3);
+	
+	
+	switch (roll)
+	{
+	case 1:
+		// Tier 1
+	{
+		Gyun enemy1("", "", "Xiolem", "Xiolem Scout", 45, 45, 16, 4, 0, 0, 0, 1);
+		Gyun enemy2("", "", "Xiolem", "Xiolem Tracker", 55, 55, 17, 5, 0, 0, 0, 1);
+		Gyun enemy3("", "", "Hollow", "Hollowed Villager", 35, 35, 15, 3, 0, 0, 0, 1);
+
+		wave.AddMember(enemy1);
+		wave.AddMember(enemy2);
+		wave.AddMember(enemy3);
+
+		break;
+	}
+	case 2:
+	{
+		Gyun enemy4("", "", "Hollow", "Pale Stalker", 75, 75, 23, 8, 0, 0, 0, 2);
+		Gyun enemy5("", "", "Hollow", "Crag Maw Beast", 70, 70, 24, 7, 0, 0, 0, 2);
+
+		wave.AddMember(enemy4);
+		wave.AddMember(enemy5);
+
+		break;
+	}
+	default:
+		break;
+	}
+}
+
+int Game::SelectEnemyTarget(Tribe& enemyTribe) 
+{
+	if (enemyTribe.GetMemberCount() == 1)
+	{
+		return 0;
+	}
+	else
+	{
+		for (int i = 0; i < enemyTribe.GetMemberCount(); i++)
+		{
+			Gyun& current = enemyTribe.GetMember(i);
+
+			GrandHelper::WriteLine(i + 1);
+
+			GrandHelper::WriteLine(current.GetName());
+		
+
+			if (current.IsAlive())
+			{
+				GrandHelper::WriteLine("HP: " + std::to_string(current.GetHealth()));
+			}
+			else
+			{
+				GrandHelper::WriteLine("[DEFEATED]");
+			}
+
+		
+		}
+
+		while (true)
+		{
+			int choice = GrandHelper::UserInputInteger("Select Enemy", 1, enemyTribe.GetMemberCount());
+
+			int index = choice - 1;
+
+			if (enemyTribe.GetMember(index).IsAlive())
+			{
+				return index;
+			}
+			else
+			{
+				GrandHelper::WriteLine("Enemy is already dead");
+			}
+
+
+		}
+	}
+	
+}
 
 void Game::CreatePlayerCreation() 
 {
 	std::string playerName = GrandHelper::UserInputString("Please enter your name. ", false);
 
+	std::vector<Inventory> playerI = {};
 	Gyun newPlayer;
 
 	bool nationConfirmed = false;
@@ -21,20 +107,24 @@ void Game::CreatePlayerCreation()
 	{
 		GrandHelper::ClearConsoleWindow();
 
-		GrandHelper::WriteLine("       ___________________________________________________________________________________");
-		GrandHelper::WriteLine("       |		                      Nations                                    | ");
-		GrandHelper::WriteLine("       |   1. Anssepu (Forest) 2. Emzadi (Desert) 3. JhalemasQu (Sky) 4. Bothimia (Fire)  |\n", 22);
-		GrandHelper::WriteLine("       |   Buff: +HP/Soul Res | Buff: +Def/Crystal Gain | Buff: +Atk | Buff: Evd         |\n", 22);
-		GrandHelper::WriteLine("       |   Trait: Verdant | Trait: Sandstone | Trait: Resonant | Trait: Cinder           |");
-		GrandHelper::WriteLine("       |                                                                                 | ");
-		GrandHelper::WriteLine("       -----------------------------------------------------------------------------------");
+		GrandHelper::WriteLine("       ______________________________________________________________________________________");
+		GrandHelper::WriteLine("       |		                      Nations                                       |");
+		GrandHelper::WriteLine("       |   1. Anssepu (Forest)| 2. Emzadi (Desert) 3. JhalemasQu (Sky) 4. Bothimia (Fire)   |\n", 22);
+		GrandHelper::WriteLine("       |                                                                                    |");
+		GrandHelper::WriteLine("       |   Buff: +HP/Soul Res | Buff: +Def/Crystal Gain | Buff: +Atk | Buff: Evd            |\n", 22);
+		GrandHelper::WriteLine("       |   Debuff: -PhysAtk | Debuff: -HP | Debuff: -Def | Debuff: -HP/Self                 |\n", 22);
+		GrandHelper::WriteLine("       |                                                                                    |");
+		GrandHelper::WriteLine("       |   Trait: Verdant | Trait: Sandstone | Trait: Resonant | Trait: Cinder              |");
+		GrandHelper::WriteLine("       |                                                                                    |");
+		GrandHelper::WriteLine("       --------------------------------------------------------------------------------------");
 
-		Gyun nationA("Anssepu", "Verdant", "", "", 110, 110, 14, 10, 45, 45);
-		Gyun nationE("Emzadi", "Sandstone", "", "", 85, 85, 16, 12, 25, 25);
-		Gyun nationJ("JhalemasQu", "Resonant", "", "", 95, 95, 20, 6, 30, 30);
-		Gyun nationB("Bothimia", "Cinder", "", "", 100, 100, 19, 8, 35, 35);
 		
-
+		Gyun nationA("Anssepu", "Verdant", "", playerName, 110, 110, 14, 10, 45, 45, 0, 1, playerI);
+		Gyun nationE("Emzadi", "Sandstone", "", playerName, 85, 85, 16, 12, 25, 25, 0, 1, playerI);
+		Gyun nationJ("JhalemasQu", "Resonant", "", playerName, 95, 95, 20, 6, 30, 30, 0, 1, playerI);
+		Gyun nationB("Bothimia", "Cinder", "", playerName, 100, 100, 19, 8, 35, 35, 0, 1, playerI);
+		
+		
 
 		int choice = GrandHelper::UserInputInteger("Pick a Nation between (1-4) ", 1, 4);
 
@@ -42,9 +132,9 @@ void Game::CreatePlayerCreation()
 		{
 		case 1:
 
-			GrandHelper::WriteLine("Starting Stats:");
-
+		
 			nationA.DisplayStats();
+
 
 			GrandHelper::WriteLine("Description:");
 			GrandHelper::WriteLine("Starter Trait: Verdant Communion | Healing skills and restorative favors"
@@ -52,31 +142,43 @@ void Game::CreatePlayerCreation()
 					"Debuff: | Lower base Physical Attack (relies on outlasting foes and using nature magic).");
 
 			newPlayer = nationA;
-			newPlayer.SetName(playerName);
-			
+
 			break;
 
 		case 2:
-			
-			GrandHelper::WriteLine("Starting Stats:");
+			GrandHelper::ClearConsoleWindow();
+
+			GrandHelper::WriteLine("                 / \\");
+			GrandHelper::WriteLine("                /   \\");
+			GrandHelper::WriteLine("               /     \\ ");
+			GrandHelper::WriteLine("              /_______\\ ");
+			GrandHelper::WriteLine("             /   / \\   \\");
+			GrandHelper::WriteLine("            /___// \\\\___\\");
+			GrandHelper::WriteLine("                / | \\       ");
+			GrandHelper::WriteLine("            [==/==|==\\==]       ");
+			GrandHelper::WriteLine("              /   |   \\       ");
+			GrandHelper::WriteLine("           [=/====|====\\=]        ");
+			GrandHelper::WriteLine("            / (   |   ) \\       ");
+			GrandHelper::WriteLine("           / (    |    ) \\             ");
+			GrandHelper::WriteLine("          /  |    |    |  \\       ");
+			GrandHelper::WriteLine("         /___|____|____|___\\       ");
+
+			GrandHelper::WriteLine();
 
 			nationE.DisplayStats();
 
 			GrandHelper::WriteLine("Description:");
 			GrandHelper::WriteLine("Starter Trait: Sandstone Apothecary | Starts with +2 extra Potion Capacity"
-					" (and higher sucess/yield when brewing potions in camps).\nBuff: | Higher Defense and"
+					" (and higher success/yield when brewing potions in camps).\nBuff: | Higher Defense and"
 					" bonus Crystal drops after battles.\nDebuff: | Lower base Max Health (built around"
 					" resource and item management.");
 
 			newPlayer = nationE;
-			newPlayer.SetName(playerName);
-		
+			
 			break;
 
 		case 3:
-
-			GrandHelper::WriteLine("Starting Stats:");
-
+			
 			nationJ.DisplayStats();
 
 			GrandHelper::WriteLine("Description:");
@@ -85,13 +187,11 @@ void Game::CreatePlayerCreation()
 					" Lower base Defense (fragile psychic strikers).");
 
 			newPlayer = nationJ;
-			newPlayer.SetName(playerName);
 		
 			break;
 
 		case 4:
-
-			GrandHelper::WriteLine("Starting Stats:");
+			
 
 			nationB.DisplayStats();
 
@@ -102,8 +202,7 @@ void Game::CreatePlayerCreation()
 					" of HP or Soul).");
 
 			newPlayer = nationB;
-			newPlayer.SetName(playerName);
-			
+	
 			break;
 
 		default:
@@ -117,6 +216,16 @@ void Game::CreatePlayerCreation()
 			nationConfirmed = true;
 			GrandHelper::Write("Nation Chosen... ");
 			GrandHelper::WriteLine(newPlayer.GetNation());
+			if (newPlayer.GetNation() == "Emzadi")
+			{
+				Inventory healthPotion("Health Potion", "Regenerates 20HP.", 20, 2);
+				newPlayer.AddItem(healthPotion);
+			}
+			else if (newPlayer.GetNation() == "JhalemasQu" || newPlayer.GetNation() == "Bothimia")
+			{
+				Inventory healthPotion("Health Potion", "Regenerates 20HP.", 20, 1);
+				newPlayer.AddItem(healthPotion);
+			}
 			playerParty.AddMember(newPlayer);
 			GrandHelper::UserInputString("Please press enter to continue...", true);
 			GrandHelper::ClearConsoleWindow();
@@ -132,15 +241,11 @@ void Game::CreatePlayerCreation()
 void Game::StartEncounter() 
 {
 
-	Tribe enemyTribe("Wild Beast");
-
-	Gyun enemy1("Xiolem", "", "", "Xiolem Scout", 45, 45, 13, 2, 15);
-
-	enemyTribe.AddMember(enemy1);
+	Tribe enemyTribe = CreateEnemyWave();
 
 	Gyun& playerRef = playerParty.GetMember(0);
 
-	Gyun& enemyRef = enemyTribe.GetMember(0);
+	enemyTribe.DisplayParty();
 
 	int finalDamage = 0;
 	int rDamagePercent = 0;
@@ -153,7 +258,8 @@ void Game::StartEncounter()
 
 	int debuffTimer = 0;
 
-	int baseEnemyDefense = enemyRef.GetDefense();
+	int baseEnemyDefense; // need to fix for passive
+
 
 	while (!playerParty.isDefeated() && !enemyTribe.isDefeated())
 	{
@@ -164,12 +270,12 @@ void Game::StartEncounter()
 
 		playerRef.DisplayStats();
 		GrandHelper::WriteLine();
-		enemyRef.DisplayStats();
+		enemy.DisplayStats();
 
 		GrandHelper::WriteLine("\n\n");
 		GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
 		
-		int choice = GrandHelper::UserInputInteger("1. Attack 2. Anseepu Heal Favor. 3. Nation Skill ", 1, 3);
+		int choice = GrandHelper::UserInputInteger("1. Attack. 2. Health Potion. 3. Nation Skill. 4. Camp. ", 1, 4);
 
 		int healAmount = GrandHelper::RandomNumberGenerator(1, 10);
 		
@@ -280,24 +386,113 @@ void Game::StartEncounter()
 			}
 			break;
 		case 2:
-			turnCount++;
-			GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
-
-			if (playerRef.GetNation() == "Anssepu")
+			
+			if (playerRef.UseNamedItem("Health Potion"))
 			{
-
-				GrandHelper::WriteLine("Healed for " + std::to_string(healAmount));
-				healAmount = (healAmount * 180) / 100;
-				GrandHelper::WriteLine("Anssepu Heal Bonus: 20%");
-				GrandHelper::WriteLine("Healed For " + std::to_string(healAmount));
-
-				playerRef.Heal(healAmount);
+				GrandHelper::WriteLine("Used Health Potion.");
+				GrandHelper::Write("Healed for " + std::to_string(20));
+				GrandHelper::WriteLine(" HP");
+				GrandHelper::UserInputString("Press Enter To Continue", true);
+				continue;
 			}
 			else
 			{
-				playerRef.Heal(healAmount);
+				GrandHelper::WriteLine("No Health Potions Remaining.");
+				GrandHelper::UserInputString("Press Enter To Continue", true);
+				continue;
 			}
 
+			break;
+
+		case 3:
+
+			if (playerRef.GetNation() == "Anssepu")
+			{
+				if (playerRef.SpendSoul(10))
+				{
+					int heals = (30 * 125) / 100;
+					GrandHelper::WriteLine("Anssepu's Renewal");
+					GrandHelper::WriteLine("Healed for " + std::to_string(heals));
+					playerRef.Heal(heals);
+				}
+				else
+				{
+					GrandHelper::WriteLine("No Soul");
+					continue;
+				}
+			}
+			else if (playerRef.GetNation() == "Emzadi")
+			{
+				if (playerRef.SpendSoul(10))
+				{	
+					rDamage = GrandHelper::RandomNumberGenerator();
+
+					int flash = (rDamage * 90) / 100;
+					GrandHelper::WriteLine("Alchemical Flash");
+					GrandHelper::Write("Enemy took " + std::to_string(flash));
+					enemyRef.TakeDamage(flash);
+					GrandHelper::WriteLine(" damage.");
+
+					GrandHelper::WriteLine("Enemy Defense Decreased");
+					enemyRef.SetDefense(baseEnemyDefense - 2);
+					debuffTimer = 2;
+				}
+				else
+				{
+					continue;
+				}
+			}
+			else if (playerRef.GetNation() == "JhalemasQu")
+			{
+				if (playerRef.SpendSoul(10))
+				{
+					roll = GrandHelper::RandomNumberGenerator(90, 130);
+
+					rDamage = roll;
+					GrandHelper::WriteLine("Sonic Lance");
+					GrandHelper::Write("Enemy took " + std::to_string(rDamage));
+					enemyRef.TakeTrueDamage(rDamage);
+					GrandHelper::WriteLine(" damage.");
+				}
+				else
+				{
+					continue;
+				}
+			}
+			else if (playerRef.GetNation() == "Bothimia")
+			{
+				if (playerRef.SpendSoul(15))
+				{
+					for (int i = 0; i < enemyTribe.GetMemberCount(); i++) {
+						
+						if (enemyTribe.GetMember(i).IsAlive())
+						{
+							rDamage = GrandHelper::RandomNumberGenerator();
+
+							finalDamage = (rDamage * 14) / 10;
+							GrandHelper::WriteLine("Ashen Eruption");
+							GrandHelper::Write("Enemy took " + std::to_string(finalDamage));
+							
+							enemyTribe.GetMember(i).TakeDamage(finalDamage);
+							GrandHelper::WriteLine(" damage.");
+
+							
+						}
+					}
+
+					int selfD = GrandHelper::RandomNumberGenerator(1, 10);
+					GrandHelper::WriteLine("Self Damage Taken " + std::to_string(selfD));
+					playerRef.TakeTrueDamage(selfD);
+				}
+			}
+			
+			break;
+
+		case 4:
+
+			GrandHelper::WriteLine("Returning to camp");
+			playerRef.Heal(999);
+			playerRef.RestoreSoul(999);
 			break;
 		default:
 
@@ -346,7 +541,15 @@ void Game::StartEncounter()
 			GrandHelper::WriteLine(" damage.");
 
 		}
+		if (debuffTimer > 0)
+		{
+			debuffTimer--;
 
+			if (debuffTimer == 0)
+			{
+				enemyRef.SetDefense(baseEnemyDefense);
+			}
+		}
 		GrandHelper::UserInputString("Press enter to continue. ", true);
 	
 	}
@@ -364,7 +567,7 @@ void Game::StartEncounter()
 		{
 			
 			reward = (reward * 150) / 100;
-			GrandHelper::WriteLine("Emzadi Bonus: 50% ");
+			GrandHelper::WriteLine("Emzadi Bonus: 50% Bonus Crystals");
 			GrandHelper::WriteLine("Crystals Earned: " + std::to_string(reward));
 			playerRef.AddCrystals(reward);
 		}
@@ -399,6 +602,7 @@ void Game::Run()
 	{
 		Game::DisplayMainMenu();
 
+	
 		int choice = GrandHelper::UserInputInteger("Choose the following options. ", 1, 4);
 
 		switch (choice)

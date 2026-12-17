@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="COS1-Carma/COS1-Carma.vcxproj" />
+  <Project Path="COS1-Carma/COS1-Carma.vcxproj" Id="8ead4187-0756-4fec-9a59-dc7467f6f542" />
 </Solution>

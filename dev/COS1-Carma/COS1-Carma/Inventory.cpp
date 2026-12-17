@@ -1,7 +1,6 @@
 #include "GrandHelper.h"
 #include <string.h>
 #include <vector>
-#include "Gyun.h"
 #include "Inventory.h"
 
 
@@ -14,6 +13,8 @@ Inventory::Inventory(std::string nameI, std::string descriptionI, int effectValu
 		quantity = 0;
 	}
 }
+
+std::string Inventory::GetName() const { return name; }
 
 std::string Inventory::GetDescription() const { return description; }
 
@@ -30,12 +31,19 @@ bool Inventory::UseOne() {
 
 	if (quantity > 0)
 	{
-		quantity = (quantity - 1);
+		quantity -= 1;
 		return true;
 	}
 	else
 	{
 		return false;
 	}
+}
+
+void Inventory::DisplayItem() const {
+
+	GrandHelper::WriteLine("Name: " + name);
+	GrandHelper::WriteLine("Quantity: " + std::to_string(quantity));
+	GrandHelper::WriteLine("Description: " + description);
 }
 

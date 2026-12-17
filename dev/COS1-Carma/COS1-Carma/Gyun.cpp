@@ -5,9 +5,10 @@
 
 
 // Constructor W/ initialization list
-Gyun::Gyun(std::string playerNation, std::string playerTrait, std::string playerTribe, std::string playerName, int playerHealth, int playerMaxHealth, int attackP, int defenseP, int playerSoul, int playerMaxSoul, int playerCrystals, int enemyTier)
+Gyun::Gyun(std::string playerNation, std::string playerTrait, std::string playerTribe, std::string playerName, int playerHealth, 
+	int playerMaxHealth, int attackP, int defenseP, int playerSoul, int playerMaxSoul, int playerCrystals, int enemyTier, std::vector<Inventory> playerinventory)
 	: nation(playerNation), trait(playerTrait), tribe(playerTribe), name(playerName), health(playerHealth), maxHealth(playerMaxHealth), 
-	attack(attackP), defense(defenseP), soul(playerSoul), maxSoul(playerMaxSoul), crystals(playerCrystals), enemyTier(enemyTier)
+	attack(attackP), defense(defenseP), soul(playerSoul), maxSoul(playerMaxSoul), crystals(playerCrystals), enemyTier(enemyTier), inventory(playerinventory)
 {
 	// Safety check for overhealth.
 	if (health > maxHealth)
@@ -117,9 +118,9 @@ void Gyun::SetDefense(int newDefense)
 {
 	defense = newDefense; 
 	
-	if (newDefense < 0)
+	if (defense < 0)
 	{
-		newDefense = 0;
+		defense = 0;
 	}
 }
 
@@ -168,10 +169,10 @@ int Gyun::GenerateCrystalDrops() const // added | notes
 
 bool Gyun::SpendSoul(int cost) 
 { 
-	soul -= cost;
 
 	if (soul >= cost)
 	{
+		soul -= cost;
 		return true;
 	}
 	else
@@ -188,5 +189,56 @@ void Gyun::RestoreSoul(int amount)
 	if (soul >= maxSoul)
 	{
 		soul = maxSoul;
+	}
+}
+
+void Gyun::AddItem(const Inventory& newItem) {
+
+	for (Inventory& item : inventory) {
+		
+		if (item.GetName() == newItem.GetName())
+		{
+			item.AddQuantity(newItem.GetQuantity());
+			return;
+
+		}
+	
+	}
+
+	inventory.push_back(newItem);
+}
+
+bool Gyun::UseNamedItem(std::string itemName) {
+	
+	for (Inventory& item : inventory) {
+		
+		if (item.GetName() == itemName)
+		{
+			if (item.UseOne())
+			{
+				Heal(item.GetEffect());
+				return true;
+			}
+			
+		}
+
+	}
+
+	return false;
+
+}
+
+void Gyun::DisplayInventory() const {
+	
+	if (inventory.empty())
+	{
+		GrandHelper::WriteLine("Inventory is empty");
+	}
+	else
+	{
+		for (const Inventory& item : inventory) {
+			
+			item.DisplayItem();
+		}
 	}
 }
