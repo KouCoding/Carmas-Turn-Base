@@ -17,7 +17,7 @@ int Tribe::GetMemberCount() const
 {			 
 	return static_cast<int>(members.size());
 }
-
+	
 std::string Tribe::GetTribeName() const 
 {
 	return tribeName;
@@ -32,6 +32,7 @@ bool Tribe::isDefeated() const
 			return false;
 		}
 		
+	
 	}
 
 	return true;

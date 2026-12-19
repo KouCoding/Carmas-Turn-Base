@@ -11,10 +11,9 @@ Game::Game() : isRunning(true), playerParty("") {} // Changed to only initialize
 Tribe Game::CreateEnemyWave() 
 {
 	Tribe wave("Enemy Wave");
-	int roll = GrandHelper::RandomNumberGenerator(1, 3);
+
 	
-	
-	switch (roll)
+	switch (currentTier)
 	{
 	case 1:
 		// Tier 1
@@ -31,6 +30,7 @@ Tribe Game::CreateEnemyWave()
 	}
 	case 2:
 	{
+		// Tier 2
 		Gyun enemy4("", "", "Hollow", "Pale Stalker", 75, 75, 23, 8, 0, 0, 0, 2);
 		Gyun enemy5("", "", "Hollow", "Crag Maw Beast", 70, 70, 24, 7, 0, 0, 0, 2);
 
@@ -39,9 +39,26 @@ Tribe Game::CreateEnemyWave()
 
 		break;
 	}
+	case 3:
+	 {
+		// Tier 3
+		Gyun enemy6("", "", "Hollow", "Pale Shadow", 95, 95, 27, 9, 0, 0, 0, 3);
+		Gyun enemy7("", "", "Xiolem", "Xiolem Assassin", 110, 110, 30, 11, 0, 0, 0, 3);
+		
+		wave.AddMember(enemy6);
+		wave.AddMember(enemy7);
+
+		break;
+
+	 }
 	default:
+
+		GrandHelper::WriteLine("No Enemies Remaining");
+
 		break;
 	}
+
+	return wave;
 }
 
 int Game::SelectEnemyTarget(Tribe& enemyTribe) 
@@ -56,9 +73,9 @@ int Game::SelectEnemyTarget(Tribe& enemyTribe)
 		{
 			Gyun& current = enemyTribe.GetMember(i);
 
-			GrandHelper::WriteLine(i + 1);
+			GrandHelper::Write(i + 1);
 
-			GrandHelper::WriteLine(current.GetName());
+			GrandHelper::WriteLine(" " + current.GetName());
 		
 
 			if (current.IsAlive())
@@ -75,7 +92,7 @@ int Game::SelectEnemyTarget(Tribe& enemyTribe)
 
 		while (true)
 		{
-			int choice = GrandHelper::UserInputInteger("Select Enemy", 1, enemyTribe.GetMemberCount());
+			int choice = GrandHelper::UserInputInteger("Select Enemy: ", 1, enemyTribe.GetMemberCount());
 
 			int index = choice - 1;
 
@@ -132,7 +149,7 @@ void Game::CreatePlayerCreation()
 		{
 		case 1:
 
-		
+			// Anssepu
 			nationA.DisplayStats();
 
 
@@ -146,6 +163,8 @@ void Game::CreatePlayerCreation()
 			break;
 
 		case 2:
+
+			// Emzadi
 			GrandHelper::ClearConsoleWindow();
 
 			GrandHelper::WriteLine("                 / \\");
@@ -179,6 +198,7 @@ void Game::CreatePlayerCreation()
 
 		case 3:
 			
+			// JhalemasQu
 			nationJ.DisplayStats();
 
 			GrandHelper::WriteLine("Description:");
@@ -192,7 +212,7 @@ void Game::CreatePlayerCreation()
 
 		case 4:
 			
-
+			// Bothimia
 			nationB.DisplayStats();
 
 			GrandHelper::WriteLine("Description:");
@@ -245,8 +265,6 @@ void Game::StartEncounter()
 
 	Gyun& playerRef = playerParty.GetMember(0);
 
-	enemyTribe.DisplayParty();
-
 	int finalDamage = 0;
 	int rDamagePercent = 0;
 	int rDamage = 0;
@@ -258,24 +276,82 @@ void Game::StartEncounter()
 
 	int debuffTimer = 0;
 
-	int baseEnemyDefense; // need to fix for passive
+	int debuffEnemyIdx = -1;
 
+	int baseEnemyDefense = 0; // need to fix for passive
+
+	int totalReward = 0;
 
 	while (!playerParty.isDefeated() && !enemyTribe.isDefeated())
 	{
 		
+		// Battle Stage
 		GrandHelper::ClearConsoleWindow();
 
-		GrandHelper::WriteLine("Encounter!");
-
-		playerRef.DisplayStats();
 		GrandHelper::WriteLine();
-		enemy.DisplayStats();
+		// HUD
 
-		GrandHelper::WriteLine("\n\n");
-		GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
+		for (int i = 0; i < enemyTribe.GetMemberCount(); i++)
+		{
+			Gyun& enemy = enemyTribe.GetMember(i);
+			GrandHelper::Write("[" + std::to_string(i + 1) + "] " + enemy.GetName(), 26);
+
+			
+		}
+		GrandHelper::WriteLine();
+
+		for (int i = 0; i < enemyTribe.GetMemberCount(); i++)
+		{
+			Gyun& enemy = enemyTribe.GetMember(i);
+
+			if (enemy.IsAlive())
+			{
+	
+				GrandHelper::Write("HP: " + std::to_string(enemy.GetHealth()), 26);
+			}
+			else
+			{
+				GrandHelper::Write("[DEFEATED]", 26);
+			}
+
+		}
+
+		GrandHelper::WriteLine();
+
+		for (int i = 0; i < enemyTribe.GetMemberCount(); i++)
+		{
+			Gyun& enemy = enemyTribe.GetMember(i);
+			GrandHelper::Write("ATK: " + std::to_string(enemy.GetAttack()) + " DEF: " + std::to_string(enemy.GetDefense()), 26);
+
+		}
+
+		GrandHelper::WriteLine();
+
+		GrandHelper::WriteLine("(==============================================================================) ");
 		
-		int choice = GrandHelper::UserInputInteger("1. Attack. 2. Health Potion. 3. Nation Skill. 4. Camp. ", 1, 4);
+		GrandHelper::Write("Turn " + std::to_string(turnCount));
+		GrandHelper::WriteLine(" | Tier " + std::to_string(currentTier));
+
+		// Player HUD
+		// Line 1
+		GrandHelper::Write("Name: " + playerRef.GetName() + " (" + playerRef.GetNation() + ")", 36);
+		GrandHelper::WriteLine("| 1. Attack");
+		// Line 2
+		GrandHelper::Write("Trait: " + playerRef.GetTrait(), 36);
+		GrandHelper::WriteLine("| 2. Health Potion");
+		// Line 3
+		GrandHelper::Write("HP: " + std::to_string(playerRef.GetHealth()) + " Soul: " + std::to_string(playerRef.GetSoul()), 36);
+		GrandHelper::WriteLine("| 3. Nation Skill");
+		// Line 4
+		GrandHelper::Write("ATK: " + std::to_string(playerRef.GetAttack()) + " DEF: " + std::to_string(playerRef.GetDefense()), 36);
+		GrandHelper::WriteLine("| 4. Flee");
+		// Line 5
+		GrandHelper::Write("Crystals:" + std::to_string(playerRef.GetCrystals()), 36);
+		GrandHelper::WriteLine();
+
+		GrandHelper::WriteLine("(==============================================================================) ");
+
+		int choice = GrandHelper::UserInputInteger("Choice? ", 1, 4);
 
 		int healAmount = GrandHelper::RandomNumberGenerator(1, 10);
 		
@@ -283,18 +359,24 @@ void Game::StartEncounter()
 
 		switch (choice)
 		{
-		case 1:
+		case 1: // Basic Attack
 
+		{
+			int targetIdx = SelectEnemyTarget(enemyTribe);
+
+			Gyun& targetRef = enemyTribe.GetMember(targetIdx);
+			// Passive Activation For Certain Nations
 			if (playerRef.GetNation() == "JhalemasQu")
 			{
-			
+
+				// Attack Scales to 90 - 130 due to Passive and 30% chance to stun
 				GrandHelper::WriteLine("Nation Passive Activate.");
 
 				roll = GrandHelper::RandomNumberGenerator(1, 100);
 
 				if (roll <= 30)
 				{
-				
+					// Enemy Stunned
 					turnCount++;
 					GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
 
@@ -302,7 +384,7 @@ void Game::StartEncounter()
 					rDamagePercent = GrandHelper::RandomNumberGenerator(90, 130);
 
 					rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
-					finalDamage = enemyRef.TakeDamage(rDamage);
+					finalDamage = targetRef.TakeDamage(rDamage);
 
 					GrandHelper::Write("Enemy took ");
 					GrandHelper::Write(finalDamage);
@@ -319,7 +401,7 @@ void Game::StartEncounter()
 					rDamagePercent = GrandHelper::RandomNumberGenerator(90, 130);
 
 					rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
-					finalDamage = enemyRef.TakeDamage(rDamage);
+					finalDamage = targetRef.TakeDamage(rDamage);
 
 					GrandHelper::Write("Enemy took ");
 					GrandHelper::Write(finalDamage);
@@ -329,6 +411,8 @@ void Game::StartEncounter()
 			}
 			else if (playerRef.GetNation() == "Bothimia")
 			{
+
+				// Attacking gives 20% chance to shroud player in smoke
 				GrandHelper::WriteLine("Nation Passive Activate.");
 
 				turnCount++;
@@ -339,27 +423,27 @@ void Game::StartEncounter()
 				if (roll <= 20)
 				{
 
-		
-						GrandHelper::WriteLine(playerRef.GetName() + " attacked.");
-						rDamagePercent = GrandHelper::RandomNumberGenerator(80, 120);
-						rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
-						finalDamage = enemyRef.TakeDamage(rDamage);
-
-						GrandHelper::Write("Enemy took ");
-						GrandHelper::Write(finalDamage);
-						GrandHelper::WriteLine(" damage.");
-
-					
-						smokeActivated = true;
-					
-				}
-				else
-				{
-				
+					// Smoke Activated
 					GrandHelper::WriteLine(playerRef.GetName() + " attacked.");
 					rDamagePercent = GrandHelper::RandomNumberGenerator(80, 120);
 					rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
-					finalDamage = enemyRef.TakeDamage(rDamage);
+					finalDamage = targetRef.TakeDamage(rDamage);
+
+					GrandHelper::Write("Enemy took ");
+					GrandHelper::Write(finalDamage);
+					GrandHelper::WriteLine(" damage.");
+
+
+					smokeActivated = true;
+
+				}
+				else
+				{
+
+					GrandHelper::WriteLine(playerRef.GetName() + " attacked.");
+					rDamagePercent = GrandHelper::RandomNumberGenerator(80, 120);
+					rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
+					finalDamage = targetRef.TakeDamage(rDamage);
 
 					GrandHelper::Write("Enemy took ");
 					GrandHelper::Write(finalDamage);
@@ -377,7 +461,7 @@ void Game::StartEncounter()
 				GrandHelper::WriteLine(playerRef.GetName() + " attacked.");
 				rDamagePercent = GrandHelper::RandomNumberGenerator(80, 120);
 				rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
-				finalDamage = enemyRef.TakeDamage(rDamage);
+				finalDamage = targetRef.TakeDamage(rDamage);
 
 				GrandHelper::Write("Enemy took ");
 				GrandHelper::Write(finalDamage);
@@ -385,8 +469,11 @@ void Game::StartEncounter()
 
 			}
 			break;
-		case 2:
-			
+
+		}
+		case 2: // Option 2: Health Potion
+
+			// Player using health potion / Doesn't take player's turn
 			if (playerRef.UseNamedItem("Health Potion"))
 			{
 				GrandHelper::WriteLine("Used Health Potion.");
@@ -403,9 +490,11 @@ void Game::StartEncounter()
 			}
 
 			break;
+		
+		case 3: // Option 3: Nation Skills
 
-		case 3:
 
+			// Anssepu's Renewal
 			if (playerRef.GetNation() == "Anssepu")
 			{
 				if (playerRef.SpendSoul(10))
@@ -422,61 +511,81 @@ void Game::StartEncounter()
 				}
 			}
 			else if (playerRef.GetNation() == "Emzadi")
-			{
-				if (playerRef.SpendSoul(10))
-				{	
-					rDamage = GrandHelper::RandomNumberGenerator();
-
-					int flash = (rDamage * 90) / 100;
-					GrandHelper::WriteLine("Alchemical Flash");
-					GrandHelper::Write("Enemy took " + std::to_string(flash));
-					enemyRef.TakeDamage(flash);
-					GrandHelper::WriteLine(" damage.");
-
-					GrandHelper::WriteLine("Enemy Defense Decreased");
-					enemyRef.SetDefense(baseEnemyDefense - 2);
-					debuffTimer = 2;
-				}
-				else
+			{	// Alchemical Flash 
 				{
-					continue;
+					int targetIdx = SelectEnemyTarget(enemyTribe);
+					
+					Gyun& targetRef = enemyTribe.GetMember(targetIdx);
+
+					if (playerRef.SpendSoul(10))
+					{
+						rDamage = GrandHelper::RandomNumberGenerator();
+
+						int flash = (rDamage * 90) / 100;
+						GrandHelper::WriteLine("Alchemical Flash");
+						GrandHelper::Write("Enemy took " + std::to_string(flash));
+						targetRef.TakeDamage(flash);
+						GrandHelper::WriteLine(" damage.");
+
+						debuffEnemyIdx = targetIdx;
+						baseEnemyDefense = targetRef.GetDefense();
+
+						GrandHelper::WriteLine("Enemy Defense Decreased");
+						targetRef.SetDefense(baseEnemyDefense - 2);
+						debuffTimer = 2;
+					}
+					else
+					{
+						continue;
+					}
+
 				}
 			}
 			else if (playerRef.GetNation() == "JhalemasQu")
 			{
-				if (playerRef.SpendSoul(10))
-				{
-					roll = GrandHelper::RandomNumberGenerator(90, 130);
 
-					rDamage = roll;
-					GrandHelper::WriteLine("Sonic Lance");
-					GrandHelper::Write("Enemy took " + std::to_string(rDamage));
-					enemyRef.TakeTrueDamage(rDamage);
-					GrandHelper::WriteLine(" damage.");
-				}
-				else
+				// Sonic Lance
 				{
-					continue;
+					int targetIdx = SelectEnemyTarget(enemyTribe);
+
+					Gyun& targetRef = enemyTribe.GetMember(targetIdx);
+
+					if (playerRef.SpendSoul(10))
+					{
+						roll = GrandHelper::RandomNumberGenerator(90, 130);
+
+						rDamage = roll;
+						GrandHelper::WriteLine("Sonic Lance");
+						GrandHelper::Write("Enemy took " + std::to_string(rDamage));
+						targetRef.TakeTrueDamage(rDamage);
+						GrandHelper::WriteLine(" damage.");
+					}
+					else
+					{
+						continue;
+					}
 				}
+
 			}
+
 			else if (playerRef.GetNation() == "Bothimia")
 			{
 				if (playerRef.SpendSoul(15))
 				{
 					for (int i = 0; i < enemyTribe.GetMemberCount(); i++) {
-						
+
 						if (enemyTribe.GetMember(i).IsAlive())
 						{
-							rDamage = GrandHelper::RandomNumberGenerator();
+							rDamage = (playerRef.GetAttack() * rDamagePercent) / 100;
 
 							finalDamage = (rDamage * 14) / 10;
 							GrandHelper::WriteLine("Ashen Eruption");
 							GrandHelper::Write("Enemy took " + std::to_string(finalDamage));
-							
+
 							enemyTribe.GetMember(i).TakeDamage(finalDamage);
 							GrandHelper::WriteLine(" damage.");
 
-							
+
 						}
 					}
 
@@ -485,9 +594,9 @@ void Game::StartEncounter()
 					playerRef.TakeTrueDamage(selfD);
 				}
 			}
-			
-			break;
 
+			break;
+		
 		case 4:
 
 			GrandHelper::WriteLine("Returning to camp");
@@ -523,31 +632,38 @@ void Game::StartEncounter()
 
 			smokeActivated = false;
 		}
-		else if (enemyRef.IsAlive())
+		
+		for (int i = 0; i < enemyTribe.GetMemberCount(); i++)
 		{
+			Gyun& enemy = enemyTribe.GetMember(i);
 
-			turnCount++;
-			GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
+			if (enemy.IsAlive())	
+			{
 
-			GrandHelper::WriteLine(enemyRef.GetName() + " has attacked. ");
-			rDamagePercent = GrandHelper::RandomNumberGenerator(80, 120);
-			rDamage = (enemyRef.GetAttack() * rDamagePercent) / 100;
+				turnCount++;
+				GrandHelper::WriteLine("Turn " + std::to_string(turnCount));
 
-			finalDamage = playerRef.TakeDamage(rDamage);
+				GrandHelper::WriteLine(enemy.GetName() + " has attacked. ");
+				rDamagePercent = GrandHelper::RandomNumberGenerator(80, 120);
+				rDamage = (enemy.GetAttack() * rDamagePercent) / 100;
+
+				finalDamage = playerRef.TakeDamage(rDamage);
 
 
-			GrandHelper::Write(playerRef.GetName() + " took ");
-			GrandHelper::Write(finalDamage);
-			GrandHelper::WriteLine(" damage.");
+				GrandHelper::Write(playerRef.GetName() + " took ");
+				GrandHelper::Write(finalDamage);
+				GrandHelper::WriteLine(" damage.");
 
+			}			
 		}
+
 		if (debuffTimer > 0)
 		{
 			debuffTimer--;
 
 			if (debuffTimer == 0)
 			{
-				enemyRef.SetDefense(baseEnemyDefense);
+				enemyTribe.GetMember(debuffEnemyIdx).SetDefense(baseEnemyDefense);
 			}
 		}
 		GrandHelper::UserInputString("Press enter to continue. ", true);
@@ -559,22 +675,28 @@ void Game::StartEncounter()
 		GrandHelper::ClearConsoleWindow();
 		GrandHelper::WriteLine("Encounter Won!\n");
 		
-		int reward = enemyRef.GenerateCrystalDrops();
+		for (int i = 0; i < enemyTribe.GetMemberCount(); i++)
+		{
+			totalReward = enemyTribe.GetMember(i).GenerateCrystalDrops();
+		}
 
-		GrandHelper::WriteLine("Crystals earned from battle: " + std::to_string(reward));
+		GrandHelper::WriteLine("Crystals Earned: " + std::to_string(totalReward));
 
 		if (playerRef.GetNation() == "Emzadi")
 		{
 			
-			reward = (reward * 150) / 100;
+			totalReward = (totalReward * 150) / 100;
 			GrandHelper::WriteLine("Emzadi Bonus: 50% Bonus Crystals");
-			GrandHelper::WriteLine("Crystals Earned: " + std::to_string(reward));
-			playerRef.AddCrystals(reward);
+			GrandHelper::WriteLine("Crystals Earned: " + std::to_string(totalReward));
+			playerRef.AddCrystals(totalReward);
 		}
 		else
 		{
-			playerRef.AddCrystals(reward);
+		
+			playerRef.AddCrystals(totalReward);
 		}
+
+		currentTier++; // Scales current tier after battle clear
 	}
 	else
 	{

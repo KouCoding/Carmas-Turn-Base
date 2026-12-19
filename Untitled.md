@@ -1,1 +1,1 @@
-Task for today when I get back from work,  Add Sky tribes passive as well as Bothimia evasion passive 
+For week 3 I'm working on wave encounters multiple enemies and the option to select enemies also adding Title symbol which will be super hard but I did the emzadi emblem which came out nice but so far that's some ideas I have to tweak the player classes because of how strong / weak the enemies are the sonic lance did 117 damage on a enemy so I definitely have to scale it back.
