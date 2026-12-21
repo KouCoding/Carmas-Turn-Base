@@ -139,6 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Emblem.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="Gyun.cpp" />
     <ClCompile Include="Inventory.cpp" />
@@ -146,6 +147,7 @@
     <ClCompile Include="Tribe.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Emblem.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Gyun.h" />
     <ClInclude Include="GrandHelper.h" />

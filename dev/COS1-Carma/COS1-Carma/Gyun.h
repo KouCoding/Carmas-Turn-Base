@@ -78,6 +78,12 @@ public:
 
 	void DisplayInventory() const;
 
+	int GetInventoryCount() const; // added notes
+
+	Inventory& GetInventoryItem(int index); // added notes
+
+	int SpendCrystals(int cost); // added notes
+
 	// Setters
 
 	void SetName(std::string newName);

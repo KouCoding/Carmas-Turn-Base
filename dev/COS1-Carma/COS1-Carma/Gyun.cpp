@@ -208,7 +208,7 @@ void Gyun::AddItem(const Inventory& newItem) {
 	inventory.push_back(newItem);
 }
 
-bool Gyun::UseNamedItem(std::string itemName) {
+bool Gyun::UseNamedItem(std::string itemName) { // Using Item
 	
 	for (Inventory& item : inventory) {
 		
@@ -228,7 +228,7 @@ bool Gyun::UseNamedItem(std::string itemName) {
 
 }
 
-void Gyun::DisplayInventory() const {
+void Gyun::DisplayInventory() const { // Show inventory
 	
 	if (inventory.empty())
 	{
@@ -241,4 +241,29 @@ void Gyun::DisplayInventory() const {
 			item.DisplayItem();
 		}
 	}
+}
+
+Inventory& Gyun::GetInventoryItem(int index) {
+
+	return inventory.at(index);
+}
+
+int Gyun::GetInventoryCount() const {
+
+	return static_cast<int>(inventory.size());
+}
+
+int Gyun::SpendCrystals(int cost) {
+
+	if (crystals >= cost)
+	{
+		crystals -= cost;
+		return true;
+	}
+	else
+	{
+		GrandHelper::WriteLine("Not enough Crystals");
+		return false;
+	}
+	
 }
