@@ -141,9 +141,11 @@
   <ItemGroup>
     <ClCompile Include="Emblem.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="Grandhelper.cpp" />
     <ClCompile Include="Gyun.cpp" />
     <ClCompile Include="Inventory.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Sound.cpp" />
     <ClCompile Include="Tribe.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -152,6 +154,7 @@
     <ClInclude Include="Gyun.h" />
     <ClInclude Include="GrandHelper.h" />
     <ClInclude Include="Inventory.h" />
+    <ClInclude Include="Sound.h" />
     <ClInclude Include="Tribe.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

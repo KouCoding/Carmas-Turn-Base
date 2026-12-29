@@ -20,6 +20,7 @@ private:
 	int crystals;
 	int enemyTier;
 	std::vector<Inventory> inventory;
+	
 
 public:
 
@@ -43,6 +44,8 @@ public:
 
 	int GetHealth() const;
 
+	int GetMaxHealth() const;
+
 	int GetAttack() const;
 
 	int GetDefense() const;
@@ -60,7 +63,7 @@ public:
 
 	int TakeTrueDamage(int damage); // added | notes
 
-	void Heal(int amount);
+	int Heal(int amount);
 
 	void DisplayStats() const;
 

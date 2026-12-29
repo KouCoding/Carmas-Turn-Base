@@ -23,6 +23,7 @@ public:
 
 	int GetMemberCount() const; // for Game to know how many fighters there are.
 
+	void ClearParty();
 
 	// Status & Currency / Getters
 

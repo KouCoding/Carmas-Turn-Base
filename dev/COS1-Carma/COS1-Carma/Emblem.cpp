@@ -3,6 +3,7 @@
 
 void Emblem::ShowAnssepu() {
 
+	GrandHelper::SetColor(10);
 	GrandHelper::WriteLine("                                   ____                                                ");
 	GrandHelper::WriteLine("                                  (    |                                            ");
 	GrandHelper::WriteLine("                   _______________|____)_______________                                                ");
@@ -26,10 +27,12 @@ void Emblem::ShowAnssepu() {
 	GrandHelper::WriteLine("                   /________________\\/________________\\                                 ");
 	GrandHelper::WriteLine("                                  |    )                                                  ");
 	GrandHelper::WriteLine("                                  (____|                                               ");
+	GrandHelper::SetColor(7);
 }
 
 void Emblem::ShowEmzadi() {
 	
+	GrandHelper::SetColor(14);
 	GrandHelper::WriteLine("                 / \\");
 	GrandHelper::WriteLine("                /   \\");
 	GrandHelper::WriteLine("               /     \\ ");
@@ -44,11 +47,13 @@ void Emblem::ShowEmzadi() {
 	GrandHelper::WriteLine("           / (    |    ) \\             ");
 	GrandHelper::WriteLine("          /  |    |    |  \\       ");
 	GrandHelper::WriteLine("         /___|____|____|___\\       ");
+	GrandHelper::SetColor(7);
 
 }
 
 void Emblem::ShowJhalemasQu() {
 	
+	GrandHelper::SetColor(11);
 	GrandHelper::WriteLine("         . - ~ ~ ~ - .         ");
 	GrandHelper::WriteLine("     . ' \\     |     / ' .     ");
 	GrandHelper::WriteLine("   .       \\   |   /       .   ");
@@ -63,10 +68,12 @@ void Emblem::ShowJhalemasQu() {
 	GrandHelper::WriteLine("        /   '-._.-'   \\        ");
 	GrandHelper::WriteLine("       /       |       \\       ");
 	GrandHelper::WriteLine("      /________|________\\      ");
+	GrandHelper::SetColor(7);
 }
 
 void Emblem::ShowBothimia() {
 	
+	GrandHelper::SetColor(12);
 	GrandHelper::WriteLine("               /\\               ");
 	GrandHelper::WriteLine("              /  \\              ");
 	GrandHelper::WriteLine("             / /\\ \\             ");
@@ -82,4 +89,21 @@ void Emblem::ShowBothimia() {
 	GrandHelper::WriteLine("            \\    /                 ");
 	GrandHelper::WriteLine("             \\  /                  ");
 	GrandHelper::WriteLine("              \\/                  ");
+	GrandHelper::SetColor(7);
+}
+
+void::Emblem::ShowGrandWorldTitle() {
+	
+	GrandHelper::SetColor(14);
+	GrandHelper::WriteLine("====================================================================================");
+	GrandHelper::WriteLine("  #####  ######     #    #     # ######     #     # ####### ######  #     ######  ");
+	GrandHelper::WriteLine(" #     # #     #   # #   ##    # #     #    #  #  # #     # #     # #     #     # ");
+	GrandHelper::WriteLine(" #       #     #  #   #  # #   # #     #    #  #  # #     # #     # #     #     # ");
+	GrandHelper::WriteLine(" #  #### ######  #     # #  #  # #     #    #  #  # #     # ######  #     #     # ");
+    GrandHelper::WriteLine(" #     # #   #   ####### #   # # #     #    #  #  # #     # #   #   #     #     # ");
+	GrandHelper::WriteLine(" #     # #    #  #     # #    ## #     #    #  #  # #     # #    #  #     #     # ");
+	GrandHelper::WriteLine("  #####  #     # #     # #     # ######      ## ##  ####### #     # ##### ######  ");
+	GrandHelper::WriteLine("====================================================================================");
+	GrandHelper::SetColor(7);
+
 }

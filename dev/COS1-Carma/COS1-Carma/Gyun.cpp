@@ -35,6 +35,8 @@ int Gyun::GetCrystals() const { return crystals; } // added | notes
 
 int Gyun::GetHealth() const { return health; }
 
+int Gyun::GetMaxHealth() const { return maxHealth; }
+
 int Gyun::GetAttack() const { return attack; }
 
 int Gyun::GetDefense() const { return defense; }
@@ -86,15 +88,22 @@ int Gyun::TakeTrueDamage(int damage)
 	return damage;
 }
 
-void Gyun::Heal(int amount) 
+int Gyun::Heal(int amount) 
 {
-	health = (health + amount); 
+	if (nation == "Anssepu")
+	{
+		amount = (amount * 125) / 100;
+	}
+
+	health += amount;
 
 	// Heal Check to make sure overheal doesn't make health go past its max.
 	if (health > maxHealth)
 	{
 		health = maxHealth;
 	}
+
+	return amount;
 }
 
 void Gyun::DisplayStats() const
@@ -262,7 +271,7 @@ int Gyun::SpendCrystals(int cost) {
 	}
 	else
 	{
-		GrandHelper::WriteLine("Not enough Crystals");
+		GrandHelper::UserInputString("Not enough Crystals!", true);
 		return false;
 	}
 	

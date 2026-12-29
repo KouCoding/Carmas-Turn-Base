@@ -46,3 +46,8 @@ void Tribe::DisplayParty() const
 		member.DisplayStats();
 	}
 }
+
+void Tribe::ClearParty() {
+	
+	members.clear();
+}

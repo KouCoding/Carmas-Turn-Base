@@ -16,6 +16,10 @@ private:
 	Tribe CreateEnemyWave(); // added notes Randomized waves
 	int SelectEnemyTarget(Tribe& enemyTribe); // added notes Selection of targets
 	int currentTier = 1; // Tracks current tier to progress game
+	void OpenMerchantShop(); // Merchant Shop
+	void SaveGame(); // Saving Profiles
+	void LoadGame(); // Loading Saves
+
 
 public:
 
