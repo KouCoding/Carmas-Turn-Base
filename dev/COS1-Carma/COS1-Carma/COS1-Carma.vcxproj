@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{8ead4187-0756-4fec-9a59-dc7467f6f542}</ProjectGuid>
+    <ProjectGuid>{695750DC-A40A-801B-5885-9D32E3A54235}</ProjectGuid>
     <RootNamespace>COS1Carma</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
