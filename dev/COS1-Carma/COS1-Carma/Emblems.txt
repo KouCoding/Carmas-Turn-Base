@@ -1,0 +1,43 @@
+
+GrandHelper::WriteLine("                                   ____                                                ");
+GrandHelper::WriteLine("                                  (    |                                            ");
+GrandHelper::WriteLine("                   _______________|____)_______________                                                ");
+GrandHelper::WriteLine("                   \\                /\\                /                              ");
+GrandHelper::WriteLine("                    \\              /  \\              /                               ");
+GrandHelper::WriteLine("                     \\            /    \\            /                                     ");
+GrandHelper::WriteLine("                      \\          /      \\          /                                ");
+GrandHelper::WriteLine("                       \\        /        \\        /                                 ");
+GrandHelper::WriteLine("                        \\------/----------\\------/                                   ");
+GrandHelper::WriteLine("                       | \\    /            \\    / |                                   ");
+GrandHelper::WriteLine("                       |  \\  /              \\  /  |                                   ");
+GrandHelper::WriteLine("                       |   \\/                \\/   |                                   ");
+GrandHelper::WriteLine("                       |---/\\----------------/\\---|                                   ");
+GrandHelper::WriteLine("                       |  /  \\              /  \\  |                                    ");
+GrandHelper::WriteLine("                       | /    \\            /    \\ |                                   ");
+GrandHelper::WriteLine("                       |/      \\          /      \\|                                    ");
+GrandHelper::WriteLine("                       /--------\\--------/--------\\                                    ");
+GrandHelper::WriteLine("                      /          \\      /          \\                                ");
+GrandHelper::WriteLine("                     /            \\    /            \\                              ");
+GrandHelper::WriteLine("                    /              \\  /              \\                             ");
+GrandHelper::WriteLine("                   /________________\\/________________\\                                 ");
+GrandHelper::WriteLine("                                  |    )                                                  ");
+GrandHelper::WriteLine("                                  (____|                                               ");
+GrandHelper::WriteLine("                                                                                      ");
+GrandHelper::WriteLine("                                                                                      ");
+
+GrandHelper::WriteLine("         . - ~ ~ ~ - .         ");
+GrandHelper::WriteLine("     . ' \\     |     / ' .     ");
+GrandHelper::WriteLine("   .       \\   |   /       .   ");
+GrandHelper::WriteLine("  .         \\  |  /         .  ");
+GrandHelper::WriteLine(" .           \\ | /           . ");
+GrandHelper::WriteLine(".             /|\\             .");
+GrandHelper::WriteLine(".            / | \\            .");
+GrandHelper::WriteLine(" .          /  |  \\          . ");
+GrandHelper::WriteLine("  .        / .-~-. \\        .  ");
+GrandHelper::WriteLine("   .      / /  |  \\ \\      .   ");
+GrandHelper::WriteLine("     ' . / (   |   ) \\ . '     ");
+GrandHelper::WriteLine("        /   '-._.-'   \\        ");
+GrandHelper::WriteLine("       /       |       \\       ");
+GrandHelper::WriteLine("      /________|________\\      ");
+
+

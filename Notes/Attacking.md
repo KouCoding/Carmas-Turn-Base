@@ -1,0 +1,3 @@
+Right now currently as of writing this 11/27/2026 2:17PM. I am going to implement a system for attacking with cecil and the enemies, I want them to do randomized damage based off their original base damage for instance, Cecil currently does 18 damage base and that's what she takes off her opponents but to keep it fresh I'm going to randomize off that so the user isn't just hitting for one kind of damage.
+
+So that's done kind of now I'm updated the TakeDamage() method in the Gyun class so it can actually display the correct damage being outputted since its taking off whatever defense the player or enemy has off the initial damage.
